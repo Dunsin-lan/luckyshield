@@ -14,15 +14,17 @@ Guests need only a phone browser: no wallet, no account and no fee.
 It is our entry for the track "Shielded Labs × NoirWallet: Bringing ZEC to BNB Chain" of the
 [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon).
 
-> [!WARNING] This is a test version. It has not been audited and only runs on test networks. Do not use it with real
-> money.
+> **Test version.** It has not been audited and only runs on test networks. Do not use it with real money.
 
 ## Contents
 
 - [Why](#why)
 - [How it works](#how-it-works)
+- [See it work](#see-it-work)
+- [Who it is for](#who-it-is-for)
 - [Fair play](#fair-play)
 - [Privacy](#privacy)
+- [How we use NoirWallet](#how-we-use-noirwallet)
 - [Getting started](#getting-started)
 - [Going online](#going-online)
 - [Repository structure](#repository-structure)
@@ -59,6 +61,37 @@ flowchart LR
 
 In this version, our team is the payer, at a fixed rate of 400 test USDT for 1 test ZEC.
 
+## See it work
+
+Our first giveaway on the test networks is finished: https://luckyshield.pages.dev/giveaway/1. Five cards joined, three
+won, and all three were paid in ZEC on 27 December 2026 (UTC).
+
+| Card | Prize        | ZEC payment on Zcash testnet                                                                                          |
+| ---- | ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| 003  | 5 test USDT  | [`075d0b2c…e381`](https://testnet.cipherscan.app/tx/075d0b2c4205b8975c8bb0b75abc82e004e533c3a55d331548850d559a88e381) |
+| 004  | 5 test USDT  | [`4030c3bc…bf49`](https://testnet.cipherscan.app/tx/4030c3bcbb9126c59dc4efda54c63860826f395367fcb105f9108bf3eda0bf49) |
+| 005  | 20 test USDT | [`0e890b44…67de`](https://testnet.cipherscan.app/tx/0e890b448b522fde5c1d85585553d758286be2bae98e0420673250b1dbc867de) |
+
+You can check three things without trusting us:
+
+- **The draw:** press "Repeat the draw" on the giveaway page. Your browser works out the winners again from the random
+  number of Chainlink.
+- **The payments:** the contract keeps the number of the ZEC payment for each card. Call `claimOf(1, 3)` to read the
+  first one.
+- **The privacy:** open a payment above. Zcash shows that it happened, but not who paid, who received it or how much.
+
+To try it yourself, open the [website](https://luckyshield.pages.dev). To run everything on your own computer, see
+[Getting started](#getting-started).
+
+## Who it is for
+
+Crypto communities that give away prizes, at meetups or in online groups, and Zcash communities that want to give people
+their first private ZEC.
+
+- **For ZEC:** every winner needs a private ZEC address, so each giveaway brings new people to private payments.
+- **For BNB Chain:** every giveaway locks its prize money in a contract on BNB Chain, and guests use that contract
+  without a wallet or BNB.
+
 ## Fair play
 
 | Possible cheating                        | What stops it                                                                |
@@ -81,6 +114,22 @@ The public page of a giveaway lets anyone repeat the draw in their own browser a
 | The winner's balance and other payments |   No   |  No  |  No   |
 
 Our service learns the address when it checks the payment. It is never on BNB Chain.
+
+## How we use NoirWallet
+
+The payer uses NoirWallet for both chains: as the BNB Chain wallet, and to send the ZEC through its Zcash adapter,
+[`@noir-wallet/sdk`](https://www.npmjs.com/package/@noir-wallet/sdk). The code is in
+[`web/src/payer.ts`](web/src/payer.ts).
+
+1. `getZcashProvider()` finds the wallet, and `connect()` asks for the payer's account. We only accept a testnet account
+   whose payments our service can see.
+2. `getBalance()` tells us if there is enough ZEC ready for the next prize.
+3. `sendTransaction()` asks the payer to approve one payment. We set `fundingSource: 'shielded'`, so the ZEC comes from
+   the private balance, and add a memo with the number of the giveaway and the card.
+4. The page gives the transaction number to our service. It gets the transaction from a public Zcash server and opens it
+   with the payer's viewing key ([`reader/zcash.mjs`](reader/zcash.mjs)). This key can see payments, but not spend.
+5. If the address, amount and memo are right and the payment has 2 confirmations, the service calls `confirmPaid` on BNB
+   Chain. The contract gives the payer the USDT and never accepts the same ZEC payment again.
 
 ## Getting started
 
