@@ -266,6 +266,12 @@ export function CreatePage() {
             )}
           </ul>
           {next}
+          {contracts && !unsure && (
+            <p className="note">
+              Your wallet also needs a little test BNB for the fees.{' '}
+              <a href="https://www.bnbchain.org/en/testnet-faucet">Get some from BNB Chain</a>. It has no real value.
+            </p>
+          )}
           {problem && (
             <p role="alert" className="problem">
               {problem}

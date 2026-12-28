@@ -128,6 +128,15 @@ function Join({ hash }: { hash: string }) {
         <strong>You don’t need a wallet, a name or an email.</strong>
       </p>
       <p className="note">Stay in this browser. Your card will belong to this phone.</p>
+      {!link && (
+        <>
+          <h2>No card yet?</h2>
+          <p>
+            Cards come from the host of a giveaway. You can <Link to="/giveaway">watch the newest giveaway</Link>, or{' '}
+            <Link to="/create">create your own</Link> on a computer and scan its cards with your phone.
+          </p>
+        </>
+      )}
       {!link && mine.length > 0 && (
         <>
           <h2>Cards on this phone</h2>

@@ -298,8 +298,25 @@ describe('my cards', () => {
   });
 });
 
+it('the front page has a button for everything in the menu', () => {
+  open('/');
+  const linksIn = (place: HTMLElement) =>
+    within(place)
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'));
+  const menu = linksIn(screen.getByRole('navigation', { name: 'Main' }));
+  expect(menu).toHaveLength(5);
+  expect(linksIn(screen.getByRole('main'))).toEqual(expect.arrayContaining(menu));
+});
+
 it('the front page leads to the form', async () => {
   open('/');
-  await userEvent.click(within(screen.getByRole('main')).getByRole('link', { name: 'Create a giveaway' }));
+  await userEvent.click(within(screen.getByRole('main')).getByRole('link', { name: /^Create a giveaway/ }));
   await waitFor(() => expect(window.location.pathname).toBe('/create'));
+});
+
+it('somebody without a card finds the other ways', () => {
+  open('/card');
+  expect(screen.getByRole('link', { name: 'watch the newest giveaway' }).getAttribute('href')).toBe('/giveaway');
+  expect(screen.getByRole('link', { name: 'create your own' }).getAttribute('href')).toBe('/create');
 });

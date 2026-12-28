@@ -71,7 +71,7 @@ export function Top() {
         {guest ? (
           guest[1] && <strong>Card {showNumber(Number(guest[1]))}</strong>
         ) : (
-          <nav aria-label="Main">
+          <nav aria-label="Main" className={path === '/' ? 'front' : ''}>
             {item('/giveaway', 'See a giveaway')}
             {item('/create', 'Create a giveaway')}
             {item('/cards', 'Cards I made')}

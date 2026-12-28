@@ -13,6 +13,14 @@ const Step = ({ title, picture, children }: { title: string; picture: ReactNode;
   </li>
 );
 
+/** Everything that a visitor can do, so nobody has to search the menu or wait for a link. */
+const CHOICES = [
+  { to: '/card', name: 'I have a card', what: 'Join, and see if you won' },
+  { to: '/create', name: 'Create a giveaway', what: 'Lock prizes, get cards' },
+  { to: '/giveaway', name: 'See a giveaway', what: 'Watch and check the draw' },
+  { to: '/payer', name: 'Pay the winners', what: 'For the payer, on a computer' },
+];
+
 export function FrontPage() {
   return (
     <>
@@ -23,16 +31,17 @@ export function FrontPage() {
             The prize money is locked before anyone joins. Winners are drawn in front of everybody and paid in private
             ZEC.
           </p>
-          <div className="fields">
-            <Link to="/create" className="button dark">
-              Create a giveaway
-            </Link>
-            <Link to="/card" className="button line">
-              I have a card
-            </Link>
-          </div>
+          <nav className="choices" aria-label="What do you want to do?">
+            {CHOICES.map(({ to, name, what }) => (
+              <Link key={to} to={to}>
+                <strong>{name}</strong>
+                <span>{what}</span>
+              </Link>
+            ))}
+          </nav>
           <p>
-            <strong>Joining is free. Guests don’t need a wallet or an account.</strong>
+            <strong>Joining is free, without a wallet or an account.</strong> Made a giveaway before?{' '}
+            <Link to="/cards">Open your cards</Link>
           </p>
         </div>
         <div
@@ -92,6 +101,9 @@ export function FrontPage() {
             Winners have 30 days to give a ZEC address. Only the person who pays can read it.
           </Step>
         </ol>
+        <Link to="/giveaway/1" className="button dark after">
+          See our first finished giveaway
+        </Link>
       </section>
 
       <section className="wide space night">
