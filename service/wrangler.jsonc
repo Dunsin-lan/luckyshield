@@ -1,0 +1,11 @@
+{
+  // Our service. It has no public address of its own: only our website can reach it, see hosting/.
+  "name": "luckyshield",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "SERVICE", "class_name": "Service" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Service"] }],
+  "observability": { "enabled": true },
+}

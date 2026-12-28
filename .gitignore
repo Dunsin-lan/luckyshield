@@ -1,0 +1,10 @@
+node_modules/
+artifacts/
+cache/
+coverage/
+.env
+.env.*
+*.log
+web/dist/
+.wrangler/
+.dev.vars*

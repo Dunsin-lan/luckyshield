@@ -1,0 +1,8 @@
+node_modules/
+artifacts/
+cache/
+package-lock.json
+reader/examples/
+web/src/abi.ts
+web/dist/
+.wrangler/
